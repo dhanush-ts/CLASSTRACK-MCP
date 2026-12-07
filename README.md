@@ -69,6 +69,18 @@ problem statements from ministries and industry.
 - 🚨 Campus safety: panic buttons send **Firebase** push alerts to staff and admins
 - 🌐 16 Indian and global languages through Google Translate
 
+### 👁️ Computer vision in action
+
+| Contactless attendance | Classroom interaction |
+|---|---|
+| <img src="docs/images/vision/attendance-rollnumbers.webp" alt="InsightFace marks every recognised face with the student's roll number" width="100%"> | <img src="docs/images/vision/interaction-live.webp" alt="YOLO tracks each student and labels what they are doing, such as reading" width="100%"> |
+| A classroom camera photo: **InsightFace** finds every face and marks it with the student's roll number, and attendance is recorded automatically | **YOLO** follows each student, matched to their roll number, and labels what they're doing, such as *reading*, with a confidence score |
+
+<p align="center">
+  <img src="docs/images/vision/attendance-recognised.webp" alt="Full-class face recognition, about 30 students detected" width="88%">
+  <br><sub>A full class of around 30 students, each one detected and identified from a single frame.</sub>
+</p>
+
 ## ✨ What it does
 
 | Students | Staff | Admins |
