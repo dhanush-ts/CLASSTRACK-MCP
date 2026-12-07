@@ -115,6 +115,21 @@ Claude Desktop, Claude Code, ChatGPT connectors, Cursor, VS Code and others.
   <br><sub>The sign-in page an AI assistant opens. You choose your role and sign in here, and Claude never sees the password.</sub>
 </p>
 
+### See it in Claude Desktop
+
+Real prompts, real answers: Claude signs in through the browser, reads the student's profile, posts
+feedback and checks homework, all through ClassTrack's MCP tools.
+
+<p align="center">
+  <img src="docs/images/screens/claude-1.webp" alt="Claude Desktop: log me in to ClassTrack, then signed in" width="760">
+</p>
+<p align="center">
+  <img src="docs/images/screens/claude-2.webp" alt="Claude Desktop: who am I and what subjects do I have" width="760">
+</p>
+<p align="center">
+  <img src="docs/images/screens/claude-3.webp" alt="Claude Desktop: posts DBMS feedback and checks for missed homework" width="760">
+</p>
+
 ### Two ways to connect
 
 **1. Remote, the "Connect" button (OAuth 2.1).** For hosted deployments and ChatGPT/Claude connectors:
