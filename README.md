@@ -34,7 +34,7 @@ the same way GPT connectors do.
 - [✨ What it does](#-what-it-does)
 - [🏗️ Architecture](#️-architecture)
 - [🤖 After SIH: the MCP layer](#-after-sih-the-mcp-layer)
-- [🔐 Security hardening](#-security-hardening)
+- [🔐 Security](#-security)
 - [🧪 Testing](#-testing)
 - [🚀 Run it locally](#-run-it-locally)
 - [📁 Repository layout](#-repository-layout)
@@ -45,20 +45,24 @@ the same way GPT connectors do.
 
 ## 🏆 The hackathon
 
-**Smart India Hackathon (SIH) 2024: Winner.** SIH is a nationwide hackathon run by the Government of
-India, in which student teams build solutions to problem statements from ministries and industry.
+<table>
+<tr>
+<td width="46%"><img src="docs/images/sih-winner.webp" alt="Holding the Smart India Hackathon 2024 winner's cheque, team Hack'N'Seek" width="100%"></td>
+<td>
 
-<!--
-  Add your photos to docs/images/ with these names and they'll appear here:
-    sih-winning-moment.jpg   (stage / certificate / trophy)
-    sih-team.jpg             (the team)
-  Then delete the two comment markers around the table below.
--->
-<!--
-| The win | The team |
-|---|---|
-| <img src="docs/images/sih-winning-moment.jpg" width="420" alt="SIH 2024 win"> | <img src="docs/images/sih-team.jpg" width="420" alt="Team"> |
--->
+### Smart India Hackathon 2024: Winner 🏆
+
+- **Grand Finale:** 11–12 December 2024
+- **Edition:** Software
+- **Team:** Hack'N'Seek
+- **Prize:** ₹1,00,000
+
+SIH is a nationwide hackathon run by India's Ministry of Education, in which student teams solve
+problem statements from ministries and industry.
+
+</td>
+</tr>
+</table>
 
 **What we built in the hackathon:**
 - 📷 Contactless attendance: classroom cameras capture photos on a schedule, and **InsightFace** matches faces to enrolled students
@@ -174,20 +178,20 @@ sequenceDiagram
 
 Full guide: [`mcp_server/README.md`](mcp_server/README.md), covering the OAuth internals, local mode and file uploads.
 
-## 🔐 Security hardening
+## 🔐 Security
 
-Before giving AI agents access, we audited the backend and fixed every issue found. Each fix has a
-regression test. The full write-up is in [`backend/SECURITY.md`](backend/SECURITY.md).
+Every endpoint is protected for real-world use, and each protection has a regression test. The details
+are in [`backend/SECURITY.md`](backend/SECURITY.md).
 
-| Area | Before | After |
-|---|---|---|
-| Object-level authorization | Any user could read or edit other classes' data (BOLA) | Ownership checks on every subject-scoped endpoint |
-| Roles | Students could upload marks and delete materials | Per-endpoint permission classes |
-| JWT | No expiry; signing algorithm not pinned | `exp`/`iat` required, HS256 only, UTC |
-| Devices | Camera and alert endpoints were open to anyone | `X-Device-Key` with a constant-time comparison |
-| Brute force | Unlimited login attempts | Throttled per IP + account (NAT-friendly) |
-| Secrets | API keys hard-coded in the source | Moved to `.env`, with an `.env.example` |
-| Resilience | An AI-provider outage broke feedback with a misleading 400 | Graceful degradation, with an honest 503 |
+| Area | How it's protected |
+|---|---|
+| Object-level authorization | Users only reach the subjects and classes they belong to or teach |
+| Roles | Per-endpoint permission classes for students, staff, admins and devices |
+| Sessions | JWT with expiry, a pinned HS256 algorithm and UTC timestamps |
+| Campus devices | `X-Device-Key` with a constant-time comparison |
+| Brute force | Login throttled per IP + account (fair behind campus NAT) |
+| Secrets | Kept in `.env`, never in the code (`.env.example` provided) |
+| Resilience | Optional AI features fail gracefully and never block core data |
 
 ## 🧪 Testing
 
@@ -198,7 +202,7 @@ regression test. The full write-up is in [`backend/SECURITY.md`](backend/SECURIT
 | `mcp_server/tests/test_e2e.py` | 11 | OAuth discovery, PKCE, refresh rotation, revocation, restart persistence, student/staff/admin flows |
 | `mcp_server/tests/test_local_mode.py` | 4 | Chat-triggered login over stdio, role filtering, sign-out |
 | `mcp_server/tests/test_files.py` | 3 | Homework upload, material download, Excel marks round trip, upload guards |
-| `backend/security_tests/` | 38 | Every hardening fix above, plus AI-outage resilience |
+| `backend/security_tests/` | 38 | Every protection above, plus AI-outage resilience |
 
 The tests run against a **throwaway copy of the database**, with Firebase, Gemini and the ML models
 replaced by harmless stubs. Real data is never touched, and no real push notification is ever sent.
@@ -258,8 +262,8 @@ cd backend && uv run --no-project --with pytest --with requests --with pyjwt pyt
 │   ├── features/             timetable, events, feedback, resources, AI assistant, alerts
 │   ├── dashboard/            admin analytics
 │   ├── utils/                face recognition + YOLO model, camera scheduler
-│   ├── security_tests/       38 regression tests
-│   └── SECURITY.md           the audit and every fix, explained
+│   ├── security_tests/       38 security tests
+│   └── SECURITY.md           the security design, explained
 ├── frontend/                 React web app
 ├── mcp_server/               FastMCP server
 │   ├── src/classtrack_mcp/
