@@ -13,3 +13,4 @@ __pycache__/
 .pytest_cache/
 devtools/.ai_down
 devtools/test_accounts.env
+devtools/.demo_accounts.json

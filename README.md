@@ -11,6 +11,10 @@
   <img alt="Tests" src="https://img.shields.io/badge/tests-56%20end--to--end-2e7d32">
 </p>
 
+<p align="center">
+  <img src="docs/images/hero.webp" alt="ClassTrack: admin dashboard in dark mode, AI feedback summary for staff, and the student timetable in Hindi" width="100%">
+</p>
+
 **ClassTrack** is a campus-management platform built for **Smart India Hackathon 2024**, where it won.
 It replaces roll calls with **face-recognition attendance from classroom cameras**, measures classroom
 engagement with computer vision, and gives students, staff and admins one place for academics,
@@ -103,6 +107,11 @@ Claude Desktop, Claude Code, ChatGPT connectors, Cursor, VS Code and others.
    encrypted and gives the AI client only short-lived, revocable tokens.
 3. **Least privilege.** The 46 tools are filtered by role, so a student's assistant never even sees
    `grade_submission`. Every call is written to an audit log.
+
+<p align="center">
+  <img src="docs/images/screens/21-mcp-signin.webp" alt="The ClassTrack sign-in page an AI assistant opens" width="620">
+  <br><sub>The sign-in page an AI assistant opens. You choose your role and sign in here, and Claude never sees the password.</sub>
+</p>
 
 ### Two ways to connect
 
@@ -264,21 +273,50 @@ cd backend && uv run --no-project --with pytest --with requests --with pyjwt pyt
 
 ## 📸 Gallery
 
-<!--
-  Drop screenshots into docs/images/ with these names, then remove the comment markers:
-    screenshot-dashboard.png      admin dashboard
-    screenshot-student.png        student view
-    screenshot-claude-login.png   Claude Desktop: "log me in" → signed in
-    screenshot-claude-tools.png   Claude answering with ClassTrack data
--->
-<!--
-| Web app | Claude + ClassTrack |
-|---|---|
-| <img src="docs/images/screenshot-dashboard.png" width="420"> | <img src="docs/images/screenshot-claude-login.png" width="420"> |
-| <img src="docs/images/screenshot-student.png" width="420"> | <img src="docs/images/screenshot-claude-tools.png" width="420"> |
--->
+> All screenshots use an **anonymised demo copy** of the database (fake names, roll numbers and staff IDs;
+> see `backend/devtools/demo_data.py`). No real student data is shown.
 
-*Screenshots coming soon.*
+### 🧑‍🎓 Students
+
+| | |
+|---|---|
+| <img src="docs/images/screens/02-student-subjects.webp" alt="Student subjects" width="100%"> | <img src="docs/images/screens/03-student-attendance.webp" alt="Attendance by subject" width="100%"> |
+| **My subjects:** every course and its teacher | **Attendance:** per subject, with nudges when it drops |
+| <img src="docs/images/screens/04-student-timetable.webp" alt="Timetable" width="100%"> | <img src="docs/images/screens/05-student-marks.webp" alt="Marks" width="100%"> |
+| **Timetable:** day by day | **Marks:** every exam, with pass/fail at a glance |
+
+### 👩‍🏫 Staff
+
+| | |
+|---|---|
+| <img src="docs/images/screens/09-staff-feedback-ai.webp" alt="AI feedback summary" width="100%"> | <img src="docs/images/screens/10-staff-analytics.webp" alt="Subject analytics" width="100%"> |
+| **AI feedback summary:** anonymous ratings, summarised by Gemini | **Subject analytics:** pass rates, scores and attendance trends |
+| <img src="docs/images/screens/08-staff-marks.webp" alt="Class marks" width="100%"> | <img src="docs/images/screens/11-staff-attendance.webp" alt="Class attendance" width="100%"> |
+| **Class marks:** upload or download as Excel | **Class attendance:** searchable, exportable |
+| <img src="docs/images/screens/13-staff-materials.webp" alt="Learning materials" width="100%"> | <img src="docs/images/screens/12-staff-doubts.webp" alt="Doubt room" width="100%"> |
+| **Learning materials:** targeted by learner level | **Doubt room:** personal and class-wide threads |
+
+### 🏛️ Admins
+
+| | |
+|---|---|
+| <img src="docs/images/screens/14-admin-dashboard.webp" alt="Academic performance dashboard" width="100%"> | <img src="docs/images/screens/16-admin-class.webp" alt="Class dashboard" width="100%"> |
+| **Institution dashboard:** ratings, engagement, departments | **Class dashboard:** subject averages, top students |
+| <img src="docs/images/screens/15-admin-classes.webp" alt="Classes" width="100%"> | <img src="docs/images/screens/17-admin-resources.webp" alt="Resource management" width="100%"> |
+| **Classes:** every section at a glance | **Resources:** equipment and rooms, usage and servicing |
+
+### 🌐 Accessibility: 16 languages and dark mode
+
+| | |
+|---|---|
+| <img src="docs/images/screens/20-student-hindi.webp" alt="Timetable in Hindi" width="100%"> | <img src="docs/images/screens/07-translate-menu.webp" alt="Language menu" width="100%"> |
+| **The whole app in Hindi**, plus Tamil, Telugu, Bengali and 12 more | **Language menu:** a custom dropdown that drives Google Translate |
+| <img src="docs/images/screens/18-admin-dark.webp" alt="Admin dashboard in dark mode" width="100%"> | <img src="docs/images/screens/19-student-attendance-dark.webp" alt="Student attendance in dark mode" width="100%"> |
+| **Dark mode:** admin | **Dark mode:** student |
+
+<!--
+  Hackathon photos and Claude Desktop screenshots can go here too. See docs/images/README.md.
+-->
 
 ## 🧠 Engineering highlights
 

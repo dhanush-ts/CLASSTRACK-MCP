@@ -37,6 +37,17 @@ TEST_USERS = [("student", int(_ACC["TEST_STUDENT"])), ("student", int(_ACC["TEST
 DB_COPY = Path(tempfile.mkdtemp(prefix="classtrack-test-")) / "db.sqlite3"
 shutil.copy(BACKEND / "db.sqlite3", DB_COPY)
 
+# DEMO_DATA=1: anonymise the copy (fake names, roll numbers, comments) for screenshots
+# and demos. The ids to log in with are written to devtools/.demo_accounts.json.
+if os.environ.get("DEMO_DATA") == "1":
+    from demo_data import anonymise, write_accounts
+
+    _new = anonymise(DB_COPY, [uid for kind, uid in TEST_USERS if kind in ("student", "staff")])
+    TEST_USERS = [(k, _new.get(u, u)) for k, u in TEST_USERS]
+    write_accounts(Path(__file__).with_name(".demo_accounts.json"),
+                   {"password": TEST_PASSWORD, "student": TEST_USERS[0][1],
+                    "staff": TEST_USERS[2][1], "admin": TEST_USERS[4][1]})
+
 # The automated suites log in many times a minute; keep brute-force protection on
 # but loose enough for them (unless the caller chose a value).
 os.environ.setdefault("LOGIN_RATE_LIMIT", "60/minute")
@@ -83,6 +94,11 @@ class _GeminiModel:
     def generate_content(self, *a, **k):
         if AI_DOWN_FLAG.exists():
             raise PermissionError("403 Permission denied on the service. (simulated)")
+        if os.environ.get("DEMO_DATA") == "1":  # realistic text for screenshots
+            return types.SimpleNamespace(text=(
+                "Students appreciate the clear explanations and real-world examples, and find the "
+                "lab sessions especially useful. The most common request is for more practice "
+                "problems before exams and earlier access to the slides."))
         return types.SimpleNamespace(text="[stub answer]")
 
 
