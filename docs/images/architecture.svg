@@ -1,114 +1,241 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-label="ClassTrack system architecture">
-  <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0L10 5L0 10z" fill="#5b6b82"/>
-    </marker>
-    <style>
-      .t{font-family:Segoe UI,Helvetica,Arial,sans-serif;fill:#1d2939}
-      .h{font-size:20px;font-weight:700}
-      .s{font-size:14px;fill:#475467}
-      .w{fill:#ffffff}
-      .line{stroke:#5b6b82;stroke-width:2;fill:none;marker-end:url(#arrow)}
-      .dash{stroke-dasharray:6 5}
-    </style>
-  </defs>
-  <rect width="1200" height="760" fill="#f8fafc"/>
-
-  <!-- clients row -->
-  <text x="40" y="40" class="t h">Clients</text>
-  <g>
-    <rect x="40" y="60" width="250" height="90" rx="12" fill="#e8f0fe" stroke="#004aad" stroke-width="2"/>
-    <text x="165" y="98" text-anchor="middle" class="t h">Web app</text>
-    <text x="165" y="124" text-anchor="middle" class="t s">React 18 · Vite · Tailwind · Radix</text>
-
-    <rect x="320" y="60" width="250" height="90" rx="12" fill="#fff4e5" stroke="#f0a202" stroke-width="2"/>
-    <text x="445" y="98" text-anchor="middle" class="t h">AI assistants</text>
-    <text x="445" y="124" text-anchor="middle" class="t s">Claude · ChatGPT · Cursor · any MCP client</text>
-
-    <rect x="600" y="60" width="250" height="90" rx="12" fill="#eef8f0" stroke="#2e7d32" stroke-width="2"/>
-    <text x="725" y="98" text-anchor="middle" class="t h">Campus devices</text>
-    <text x="725" y="124" text-anchor="middle" class="t s">Class cameras · panic buttons</text>
-
-    <rect x="880" y="60" width="280" height="90" rx="12" fill="#f3e8fd" stroke="#7b1fa2" stroke-width="2"/>
-    <text x="1020" y="98" text-anchor="middle" class="t h">Mobile push</text>
-    <text x="1020" y="124" text-anchor="middle" class="t s">Firebase Cloud Messaging</text>
-  </g>
-
-  <!-- MCP layer -->
-  <rect x="320" y="200" width="530" height="190" rx="14" fill="#fff" stroke="#f0a202" stroke-width="2.5"/>
-  <rect x="320" y="200" width="530" height="40" rx="14" fill="#f0a202"/>
-  <rect x="320" y="226" width="530" height="14" fill="#f0a202"/>
-  <text x="585" y="227" text-anchor="middle" class="t h w" style="fill:#fff">MCP layer · FastMCP (added after SIH)</text>
-  <text x="340" y="268" class="t s">• Streamable HTTP + OAuth 2.1 (PKCE, DCR, refresh rotation)</text>
-  <text x="340" y="292" class="t s">• Local stdio mode: "log me in" from the chat, browser sign-in</text>
-  <text x="340" y="316" class="t s">• 46 role-filtered tools · 3 prompts · audit-log middleware</text>
-  <text x="340" y="340" class="t s">• Encrypted token store (SQLite + Fernet), never sees passwords</text>
-  <text x="340" y="364" class="t s">• Calls the API as the signed-in user: same permissions</text>
-
-  <!-- backend -->
-  <rect x="40" y="440" width="810" height="200" rx="14" fill="#fff" stroke="#004aad" stroke-width="2.5"/>
-  <rect x="40" y="440" width="810" height="40" rx="14" fill="#004aad"/>
-  <rect x="40" y="466" width="810" height="14" fill="#004aad"/>
-  <text x="445" y="467" text-anchor="middle" class="t h" style="fill:#fff">Django REST API</text>
-  <g>
-    <rect x="60" y="495" width="180" height="125" rx="10" fill="#e8f0fe"/>
-    <text x="150" y="522" text-anchor="middle" class="t" style="font-weight:700">user_manager</text>
-    <text x="150" y="547" text-anchor="middle" class="t s">JWT auth · roles</text>
-    <text x="150" y="569" text-anchor="middle" class="t s">object-level checks</text>
-    <text x="150" y="591" text-anchor="middle" class="t s">login throttling</text>
-
-    <rect x="255" y="495" width="180" height="125" rx="10" fill="#e8f0fe"/>
-    <text x="345" y="522" text-anchor="middle" class="t" style="font-weight:700">student_manager</text>
-    <text x="345" y="547" text-anchor="middle" class="t s">attendance · marks</text>
-    <text x="345" y="569" text-anchor="middle" class="t s">materials · homework</text>
-    <text x="345" y="591" text-anchor="middle" class="t s">doubts</text>
-
-    <rect x="450" y="495" width="180" height="125" rx="10" fill="#e8f0fe"/>
-    <text x="540" y="522" text-anchor="middle" class="t" style="font-weight:700">features</text>
-    <text x="540" y="547" text-anchor="middle" class="t s">timetable · events</text>
-    <text x="540" y="569" text-anchor="middle" class="t s">feedback · resources</text>
-    <text x="540" y="591" text-anchor="middle" class="t s">AI assistant · alerts</text>
-
-    <rect x="645" y="495" width="185" height="125" rx="10" fill="#e8f0fe"/>
-    <text x="737" y="522" text-anchor="middle" class="t" style="font-weight:700">dashboard</text>
-    <text x="737" y="547" text-anchor="middle" class="t s">institution stats</text>
-    <text x="737" y="569" text-anchor="middle" class="t s">class / student /</text>
-    <text x="737" y="591" text-anchor="middle" class="t s">staff reports</text>
-  </g>
-
-  <!-- side: AI / ML -->
-  <rect x="880" y="200" width="280" height="190" rx="14" fill="#fff" stroke="#2e7d32" stroke-width="2.5"/>
-  <text x="1020" y="235" text-anchor="middle" class="t h">Computer vision</text>
-  <text x="900" y="268" class="t s">• InsightFace (buffalo_l) face</text>
-  <text x="915" y="290" class="t s">recognition → attendance</text>
-  <text x="900" y="316" class="t s">• YOLO model → classroom</text>
-  <text x="915" y="338" class="t s">interaction analytics</text>
-  <text x="900" y="364" class="t s">• Scheduled camera captures</text>
-
-  <rect x="880" y="440" width="280" height="200" rx="14" fill="#fff" stroke="#7b1fa2" stroke-width="2.5"/>
-  <text x="1020" y="475" text-anchor="middle" class="t h">External services</text>
-  <text x="900" y="508" class="t s">• Google Gemini: study assistant,</text>
-  <text x="915" y="530" class="t s">feedback summaries</text>
-  <text x="900" y="556" class="t s">• YouTube Data API: videos</text>
-  <text x="900" y="582" class="t s">• Firebase: push alerts</text>
-  <text x="900" y="608" class="t s">• Google Translate: 16 languages</text>
-
-  <!-- data -->
-  <rect x="300" y="680" width="290" height="56" rx="12" fill="#1d2939"/>
-  <text x="445" y="715" text-anchor="middle" class="t" style="fill:#fff;font-weight:700">SQLite / any Django DB · media</text>
-
-  <!-- arrows -->
-  <path d="M165 150 V430" class="line"/>
-  <text x="175" y="300" class="t s">HTTPS + JWT</text>
-  <path d="M445 150 V190" class="line"/>
-  <text x="455" y="178" class="t s">MCP (HTTP+OAuth / stdio)</text>
-  <path d="M585 390 V430" class="line"/>
-  <text x="595" y="416" class="t s">REST as the signed-in user</text>
-  <path d="M760 150 C760 172 864 172 864 260 L864 405 C864 422 842 424 836 436" class="line dash"/>
-  <text x="872" y="184" class="t s">X-Device-Key</text>
-  <path d="M850 560 H870" class="line"/>
-  <path d="M850 470 C866 470 866 300 878 300" class="line"/>
-  <path d="M445 640 V670" class="line"/>
-  <path d="M1162 540 C1192 540 1192 105 1164 105" class="line dash" style="stroke:#7b1fa2"/>
-  <text x="1150" y="415" class="t s" transform="rotate(-90 1150 415)">push alerts</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1128" viewBox="0 0 1600 1128" role="img" aria-label="ClassTrack system architecture: web app, AI assistants and campus devices connect to a Django REST API; AI assistants go through an MCP layer added after Smart India Hackathon 2024" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#010f2b"/><stop offset=".55" stop-color="#011c47"/><stop offset="1" stop-color="#002a63"/></linearGradient>
+<radialGradient id="glow" cx="50%" cy="0%" r="75%"><stop offset="0" stop-color="#004aad" stop-opacity=".75"/><stop offset=".6" stop-color="#004aad" stop-opacity=".12"/><stop offset="1" stop-color="#004aad" stop-opacity="0"/></radialGradient>
+<radialGradient id="gglow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f7c948" stop-opacity=".16"/><stop offset="1" stop-color="#f7c948" stop-opacity="0"/></radialGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f7c948"/><stop offset="1" stop-color="#f0a202"/></linearGradient>
+<linearGradient id="goldv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7c948"/><stop offset=".5" stop-color="#f0a202" stop-opacity=".55"/><stop offset="1" stop-color="#f7c948"/></linearGradient>
+<linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#15346b" stop-opacity=".92"/><stop offset="1" stop-color="#0a2050" stop-opacity=".92"/></linearGradient>
+<linearGradient id="mcard" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3350" stop-opacity=".96"/><stop offset=".45" stop-color="#14274f" stop-opacity=".96"/><stop offset="1" stop-color="#0b1e49" stop-opacity=".96"/></linearGradient>
+<pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#fff" fill-opacity=".07"/></pattern>
+<filter id="sh" x="-10%" y="-20%" width="120%" height="150%"><feGaussianBlur in="SourceAlpha" stdDeviation="12"/><feOffset dy="10"/><feComponentTransfer><feFuncA type="linear" slope=".42"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="blur" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="14"/></filter>
+</defs>
+<rect width="1600" height="1128" rx="22" fill="url(#bg)"/><rect width="1600" height="1128" rx="22" fill="url(#glow)"/><rect width="1600" height="1128" rx="22" fill="url(#dots)"/>
+<ellipse cx="880" cy="411" rx="760" ry="267.9" fill="url(#gglow)"/>
+<text x="40" y="58" font-size="32" fill="#ffffff" font-weight="700">ClassTrack</text>
+<rect x="218" y="36" width="2" height="26" rx="1" fill="#fff" fill-opacity=".25"/>
+<text x="236.208" y="57" font-size="23" fill="#b8c4d9">System architecture</text>
+<rect x="1285.8" y="28" width="274.2" height="38" rx="19" fill="#fff" fill-opacity=".05" stroke="#cfe0ff" stroke-opacity=".55" stroke-width="1.2"/>
+<text x="1422.92" y="52.5" font-size="16" fill="#ffffff" font-weight="600" text-anchor="middle">+ MCP layer for any AI assistant</text>
+<rect x="925.0" y="28" width="346.9" height="38" rx="19" fill="url(#gold)"/>
+<g transform="translate(943.0 36) scale(.2)" ><path d="M20 0h70v35a35 35 0 0 1-70 0z" fill="#002a63"/><path d="M20 8H5a18 18 0 0 0 18 26M90 8h15a18 18 0 0 1-18 26" fill="none" stroke="#002a63" stroke-width="8"/><rect x="47" y="68" width="16" height="22" fill="#002a63"/><rect x="30" y="90" width="50" height="14" rx="3" fill="#002a63"/></g>
+<text x="972.96" y="52.5" font-size="16" fill="#002a63" font-weight="700">Smart India Hackathon 2024 winner</text>
+<rect x="40" y="102" width="3" height="46" rx="1.5" fill="#6aa9ff"/>
+<text x="54" y="115" font-size="15" fill="#6aa9ff" font-weight="700" letter-spacing="1">01</text>
+<text x="54" y="137" font-size="15" fill="#9fb1d0" font-weight="700" letter-spacing="1.2">CLIENTS</text>
+<rect x="40" y="276" width="3" height="46" rx="1.5" fill="#f7c948"/>
+<text x="54" y="289" font-size="15" fill="#f7c948" font-weight="700" letter-spacing="1">02</text>
+<text x="54" y="311" font-size="15" fill="#9fb1d0" font-weight="700" letter-spacing="1.2">AI GATEWAY</text>
+<rect x="40" y="624" width="3" height="46" rx="1.5" fill="#6aa9ff"/>
+<text x="54" y="637" font-size="15" fill="#6aa9ff" font-weight="700" letter-spacing="1">03</text>
+<text x="54" y="659" font-size="15" fill="#9fb1d0" font-weight="700" letter-spacing="1.2">CORE API</text>
+<rect x="40" y="892" width="3" height="65" rx="1.5" fill="#4fd6a0"/>
+<text x="54" y="905" font-size="15" fill="#4fd6a0" font-weight="700" letter-spacing="1">04</text>
+<text x="54" y="927" font-size="15" fill="#9fb1d0" font-weight="700" letter-spacing="1.2">INTELLIGENCE</text>
+<text x="54" y="946" font-size="15" fill="#9fb1d0" font-weight="700" letter-spacing="1.2">&amp; DATA</text>
+<path d="M290 204V608" stroke="#6aa9ff" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<circle cx="290" cy="204" r="4.5" fill="#06183a" stroke="#6aa9ff" stroke-width="2"/>
+<path d="M290 617l-6.5 -11h13z" fill="#6aa9ff"/>
+<rect x="229.2" y="396" width="121.6" height="30" rx="15" fill="#071b40" stroke="#6aa9ff" stroke-opacity=".7" stroke-width="1.2"/>
+<text x="290" y="416.2" font-size="15" fill="#d3e4ff" font-weight="600" text-anchor="middle">HTTPS + JWT</text>
+<path d="M1470 204V608" stroke="#4fd6a0" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<circle cx="1470" cy="204" r="4.5" fill="#06183a" stroke="#4fd6a0" stroke-width="2"/>
+<path d="M1470 617l-6.5 -11h13z" fill="#4fd6a0"/>
+<rect x="1408.2" y="396" width="123.7" height="30" rx="15" fill="#071b40" stroke="#4fd6a0" stroke-opacity=".7" stroke-width="1.2"/>
+<text x="1470" y="416.2" font-size="15" fill="#c9f6e3" font-weight="600" text-anchor="middle">X-Device-Key</text>
+<path d="M880 204V260" stroke="#f7c948" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<circle cx="880" cy="204" r="4.5" fill="#06183a" stroke="#f7c948" stroke-width="2"/>
+<path d="M880 269l-6.5 -11h13z" fill="#f7c948"/>
+<rect x="784.4" y="222" width="191.3" height="30" rx="15" fill="#071b40" stroke="#f7c948" stroke-opacity=".7" stroke-width="1.2"/>
+<text x="880" y="242.2" font-size="15" fill="#ffe9a8" font-weight="600" text-anchor="middle">MCP · OAuth 2.1 / stdio</text>
+<path d="M880 552V608" stroke="#f7c948" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<circle cx="880" cy="552" r="4.5" fill="#06183a" stroke="#f7c948" stroke-width="2"/>
+<path d="M880 617l-6.5 -11h13z" fill="#f7c948"/>
+<rect x="773.4" y="570" width="213.1" height="30" rx="15" fill="#071b40" stroke="#f7c948" stroke-opacity=".7" stroke-width="1.2"/>
+<text x="880" y="590.2" font-size="15" fill="#ffe9a8" font-weight="600" text-anchor="middle">REST as the signed-in user</text>
+<rect x="200" y="96" width="412" height="108" rx="16" fill="url(#card)" stroke="#fff" stroke-opacity=".13" stroke-width="1" filter="url(#sh)"/>
+<rect x="218" y="112" width="40" height="40" rx="12" fill="#6aa9ff" fill-opacity=".15" stroke="#6aa9ff" stroke-opacity=".45"/>
+<g transform="translate(226 120) scale(1)" fill="none" stroke="#6aa9ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M6.5 6.6h.1M9.5 6.6h.1"/></g>
+<text x="270" y="139" font-size="21" fill="#ffffff" font-weight="700">Web app</text>
+<rect x="218.0" y="164" width="81.3" height="26" rx="13" fill="#6aa9ff" fill-opacity=".13" stroke="#6aa9ff" stroke-opacity=".38"/>
+<text x="258.6" y="182.2" font-size="15" fill="#d3e4ff" text-anchor="middle">React 18</text>
+<rect x="307.3" y="164" width="49.0" height="26" rx="13" fill="#6aa9ff" fill-opacity=".13" stroke="#6aa9ff" stroke-opacity=".38"/>
+<text x="331.8" y="182.2" font-size="15" fill="#d3e4ff" text-anchor="middle">Vite</text>
+<rect x="364.3" y="164" width="80.2" height="26" rx="13" fill="#6aa9ff" fill-opacity=".13" stroke="#6aa9ff" stroke-opacity=".38"/>
+<text x="404.4" y="182.2" font-size="15" fill="#d3e4ff" text-anchor="middle">Tailwind</text>
+<rect x="452.5" y="164" width="79.2" height="26" rx="13" fill="#6aa9ff" fill-opacity=".13" stroke="#6aa9ff" stroke-opacity=".38"/>
+<text x="492.1" y="182.2" font-size="15" fill="#d3e4ff" text-anchor="middle">Radix UI</text>
+<rect x="637" y="96" width="486" height="108" rx="16" fill="url(#card)" stroke="#fff" stroke-opacity=".13" stroke-width="1" filter="url(#sh)"/>
+<rect x="655" y="112" width="40" height="40" rx="12" fill="#f7c948" fill-opacity=".15" stroke="#f7c948" stroke-opacity=".45"/>
+<g transform="translate(663 120) scale(1)" fill="none" stroke="#f7c948" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.5l1.9 5.6 5.6 1.9-5.6 1.9L11 18.5l-1.9-5.6L3.5 11l5.6-1.9z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></g>
+<text x="707" y="139" font-size="21" fill="#ffffff" font-weight="700">AI assistants</text>
+<rect x="655.0" y="164" width="69.8" height="26" rx="13" fill="#f7c948" fill-opacity=".13" stroke="#f7c948" stroke-opacity=".38"/>
+<text x="689.9" y="182.2" font-size="15" fill="#ffe9a8" text-anchor="middle">Claude</text>
+<rect x="732.8" y="164" width="80.2" height="26" rx="13" fill="#f7c948" fill-opacity=".13" stroke="#f7c948" stroke-opacity=".38"/>
+<text x="773" y="182.2" font-size="15" fill="#ffe9a8" text-anchor="middle">ChatGPT</text>
+<rect x="821.1" y="164" width="65.7" height="26" rx="13" fill="#f7c948" fill-opacity=".13" stroke="#f7c948" stroke-opacity=".38"/>
+<text x="853.9" y="182.2" font-size="15" fill="#ffe9a8" text-anchor="middle">Cursor</text>
+<rect x="894.8" y="164" width="122.9" height="26" rx="13" fill="#f7c948" fill-opacity=".13" stroke="#f7c948" stroke-opacity=".38"/>
+<text x="956.2" y="182.2" font-size="15" fill="#ffe9a8" text-anchor="middle">any MCP client</text>
+<rect x="1148" y="96" width="412" height="108" rx="16" fill="url(#card)" stroke="#fff" stroke-opacity=".13" stroke-width="1" filter="url(#sh)"/>
+<rect x="1166" y="112" width="40" height="40" rx="12" fill="#4fd6a0" fill-opacity=".15" stroke="#4fd6a0" stroke-opacity=".45"/>
+<g transform="translate(1174 120) scale(1)" fill="none" stroke="#4fd6a0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="13" height="10" rx="2.5"/><path d="M15.5 10.5l6-3v9l-6-3z"/></g>
+<text x="1218" y="139" font-size="21" fill="#ffffff" font-weight="700">Campus devices</text>
+<rect x="1166.0" y="164" width="153.0" height="26" rx="13" fill="#4fd6a0" fill-opacity=".13" stroke="#4fd6a0" stroke-opacity=".38"/>
+<text x="1242.5" y="182.2" font-size="15" fill="#c9f6e3" text-anchor="middle">classroom cameras</text>
+<rect x="1327.0" y="164" width="115.6" height="26" rx="13" fill="#4fd6a0" fill-opacity=".13" stroke="#4fd6a0" stroke-opacity=".38"/>
+<text x="1384.8" y="182.2" font-size="15" fill="#c9f6e3" text-anchor="middle">panic buttons</text>
+<rect x="380" y="270" width="1000" height="282" rx="18" fill="none" stroke="#f7c948" stroke-width="5" stroke-opacity=".5" filter="url(#blur)"/>
+<rect x="380" y="270" width="1000" height="282" rx="18" fill="url(#mcard)" stroke="url(#goldv)" stroke-width="1.8" filter="url(#sh)"/>
+<rect x="404" y="290" width="44" height="44" rx="12" fill="#f7c948" fill-opacity=".15" stroke="#f7c948" stroke-opacity=".45"/>
+<g transform="translate(414 300) scale(1)" fill="none" stroke="#f7c948" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="3.5" r="1.6"/><circle cx="4.6" cy="16.5" r="1.6"/><circle cx="19.4" cy="16.5" r="1.6"/><path d="M12 5.1V9M9.4 13.6l-3.4 2M14.6 13.6l3.4 2"/></g>
+<text x="462" y="311" font-size="24" fill="#ffffff" font-weight="700">MCP layer</text>
+<text x="462" y="332" font-size="15" fill="#b8c4d9">FastMCP server · lets any AI assistant use ClassTrack</text>
+<rect x="1162.2" y="294" width="193.8" height="32" rx="16" fill="url(#gold)"/>
+<path transform="translate(1176.2 300)" d="M10 1.5l2.5 5.3 5.8.7-4.3 4 1.1 5.7L10 14.4l-5.1 2.8L6 11.5l-4.3-4 5.8-.7z" fill="#002a63"/>
+<text x="1202.24" y="315.5" font-size="14" fill="#002a63" font-weight="700" letter-spacing="1.2">ADDED AFTER SIH</text>
+<rect x="404" y="350" width="306.667" height="114" rx="12" fill="#041230" fill-opacity=".55" stroke="#f7c948" stroke-opacity=".22"/>
+<g transform="translate(420 363) scale(0.75)" fill="none" stroke="#f7c948" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 2.6 4 5.6 4 9s-1.2 6.4-4 9c-2.8-2.6-4-5.6-4-9s1.2-6.4 4-9z"/></g>
+<text x="446" y="377" font-size="14" fill="#f7c948" font-weight="700" letter-spacing="1.4">REMOTE</text>
+<text x="420" y="404" font-size="17" fill="#ffffff" font-weight="600">Streamable HTTP + OAuth 2.1</text>
+<text x="420" y="428" font-size="15" fill="#b8c4d9">PKCE · dynamic client registration</text>
+<text x="420" y="449" font-size="15" fill="#b8c4d9">refresh-token rotation</text>
+<rect x="726.667" y="350" width="306.667" height="114" rx="12" fill="#041230" fill-opacity=".55" stroke="#f7c948" stroke-opacity=".22"/>
+<g transform="translate(742.667 363) scale(0.75)" fill="none" stroke="#f7c948" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M7 10l3 2.5L7 15M12.5 15.5H17"/></g>
+<text x="768.667" y="377" font-size="14" fill="#f7c948" font-weight="700" letter-spacing="1.4">LOCAL</text>
+<text x="742.667" y="404" font-size="17" fill="#ffffff" font-weight="600">stdio mode for Claude Desktop</text>
+<text x="742.667" y="428" font-size="15" fill="#b8c4d9">“log me in” from chat</text>
+<text x="742.667" y="449" font-size="15" fill="#b8c4d9">→ browser sign-in</text>
+<rect x="1049.33" y="350" width="306.667" height="114" rx="12" fill="#041230" fill-opacity=".55" stroke="#f7c948" stroke-opacity=".22"/>
+<text x="1111.33" y="388" font-size="30" fill="#f7c948" font-weight="700" text-anchor="end">46</text>
+<text x="1123.33" y="386" font-size="17" fill="#ffffff" font-weight="600">role-filtered tools</text>
+<text x="1111.33" y="422" font-size="30" fill="#f7c948" font-weight="700" text-anchor="end">3</text>
+<text x="1123.33" y="420" font-size="17" fill="#ffffff" font-weight="600">prompts</text>
+<g transform="translate(1087.33 433) scale(0.916667)" fill="none" stroke="#f7c948" stroke-width="1.96364" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.8 2.8L16.2 9.5"/></g>
+<text x="1123.33" y="450" font-size="17" fill="#ffffff" font-weight="600">audit-log middleware</text>
+<path d="M880 484v44" stroke="#f7c948" stroke-opacity=".25"/>
+<rect x="404" y="484" width="44" height="44" rx="12" fill="#f7c948" fill-opacity=".15" stroke="#f7c948" stroke-opacity=".45"/>
+<g transform="translate(414 494) scale(1)" fill="none" stroke="#f7c948" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2"/></g>
+<text x="462" y="502" font-size="16.5" fill="#ffffff" font-weight="600">Encrypted token store · SQLite + Fernet</text>
+<text x="462" y="524" font-size="15" fill="#b8c4d9">the AI never sees passwords</text>
+<rect x="904" y="484" width="44" height="44" rx="12" fill="#f7c948" fill-opacity=".15" stroke="#f7c948" stroke-opacity=".45"/>
+<g transform="translate(914 494) scale(1)" fill="none" stroke="#f7c948" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></g>
+<text x="962" y="502" font-size="16.5" fill="#ffffff" font-weight="600">Calls the API as the signed-in user</text>
+<text x="962" y="524" font-size="15" fill="#b8c4d9">so the same permissions apply</text>
+<rect x="200" y="618" width="1360" height="212" rx="16" fill="url(#card)" stroke="#6aa9ff" stroke-opacity="0.4" stroke-width="1.2" filter="url(#sh)"/>
+<rect x="224" y="636" width="44" height="44" rx="12" fill="#6aa9ff" fill-opacity=".15" stroke="#6aa9ff" stroke-opacity=".45"/>
+<g transform="translate(234 646) scale(1)" fill="none" stroke="#6aa9ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="7" rx="2"/><rect x="3" y="13.5" width="18" height="7" rx="2"/><path d="M7 7h.1M7 17h.1M11 7h6M11 17h6"/></g>
+<text x="282" y="666" font-size="24" fill="#ffffff" font-weight="700">Django REST API</text>
+<text x="498.72" y="665" font-size="15" fill="#b8c4d9">core backend · four apps</text>
+<rect x="224" y="694" width="316" height="116" rx="12" fill="#041230" fill-opacity=".5" stroke="#6aa9ff" stroke-opacity=".25"/>
+<circle cx="245" cy="717" r="4" fill="#6aa9ff"/>
+<text x="258" y="723" font-size="17" fill="#ffffff" font-weight="700">user_manager</text>
+<text x="524" y="723" font-size="15" fill="#8ea2c6" text-anchor="end">identity</text>
+<rect x="240.0" y="738" width="84.4" height="26" rx="13" fill="#6aa9ff" fill-opacity=".13" stroke="#6aa9ff" stroke-opacity=".38"/>
+<text x="282.2" y="756.2" font-size="15" fill="#d3e4ff" text-anchor="middle">JWT auth</text>
+<rect x="332.4" y="738" width="55.3" height="26" rx="13" fill="#6aa9ff" fill-opacity=".13" stroke="#6aa9ff" stroke-opacity=".38"/>
+<text x="360" y="756.2" font-size="15" fill="#d3e4ff" text-anchor="middle">roles</text>
+<rect x="395.7" y="738" width="126.0" height="26" rx="13" fill="#6aa9ff" fill-opacity=".13" stroke="#6aa9ff" stroke-opacity=".38"/>
+<text x="458.7" y="756.2" font-size="15" fill="#d3e4ff" text-anchor="middle">login throttling</text>
+<rect x="240.0" y="772" width="189.4" height="26" rx="13" fill="#6aa9ff" fill-opacity=".13" stroke="#6aa9ff" stroke-opacity=".38"/>
+<text x="334.7" y="790.2" font-size="15" fill="#d3e4ff" text-anchor="middle">object-level permissions</text>
+<rect x="556" y="694" width="316" height="116" rx="12" fill="#041230" fill-opacity=".5" stroke="#6aa9ff" stroke-opacity=".25"/>
+<circle cx="577" cy="717" r="4" fill="#6aa9ff"/>
+<text x="590" y="723" font-size="17" fill="#ffffff" font-weight="700">student_manager</text>
+<text x="856" y="723" font-size="15" fill="#8ea2c6" text-anchor="end">academics</text>
+<rect x="572.0" y="738" width="99.0" height="26" rx="13" fill="#6aa9ff" fill-opacity=".13" stroke="#6aa9ff" stroke-opacity=".38"/>
+<text x="621.5" y="756.2" font-size="15" fill="#d3e4ff" text-anchor="middle">attendance</text>
+<rect x="679.0" y="738" width="62.6" height="26" rx="13" fill="#6aa9ff" fill-opacity=".13" stroke="#6aa9ff" stroke-opacity=".38"/>
+<text x="710.2" y="756.2" font-size="15" fill="#d3e4ff" text-anchor="middle">marks</text>
+<rect x="749.5" y="738" width="85.4" height="26" rx="13" fill="#6aa9ff" fill-opacity=".13" stroke="#6aa9ff" stroke-opacity=".38"/>
+<text x="792.2" y="756.2" font-size="15" fill="#d3e4ff" text-anchor="middle">materials</text>
+<rect x="572.0" y="772" width="94.8" height="26" rx="13" fill="#6aa9ff" fill-opacity=".13" stroke="#6aa9ff" stroke-opacity=".38"/>
+<text x="619.4" y="790.2" font-size="15" fill="#d3e4ff" text-anchor="middle">homework</text>
+<rect x="674.8" y="772" width="69.8" height="26" rx="13" fill="#6aa9ff" fill-opacity=".13" stroke="#6aa9ff" stroke-opacity=".38"/>
+<text x="709.7" y="790.2" font-size="15" fill="#d3e4ff" text-anchor="middle">doubts</text>
+<rect x="888" y="694" width="316" height="116" rx="12" fill="#041230" fill-opacity=".5" stroke="#6aa9ff" stroke-opacity=".25"/>
+<circle cx="909" cy="717" r="4" fill="#6aa9ff"/>
+<text x="922" y="723" font-size="17" fill="#ffffff" font-weight="700">features</text>
+<text x="1188" y="723" font-size="15" fill="#8ea2c6" text-anchor="end">campus life</text>
+<rect x="904.0" y="738" width="88.6" height="26" rx="13" fill="#6aa9ff" fill-opacity=".13" stroke="#6aa9ff" stroke-opacity=".38"/>
+<text x="948.3" y="756.2" font-size="15" fill="#d3e4ff" text-anchor="middle">timetable</text>
+<rect x="1000.6" y="738" width="65.7" height="26" rx="13" fill="#6aa9ff" fill-opacity=".13" stroke="#6aa9ff" stroke-opacity=".38"/>
+<text x="1033.4" y="756.2" font-size="15" fill="#d3e4ff" text-anchor="middle">events</text>
+<rect x="1074.2" y="738" width="85.4" height="26" rx="13" fill="#6aa9ff" fill-opacity=".13" stroke="#6aa9ff" stroke-opacity=".38"/>
+<text x="1117" y="756.2" font-size="15" fill="#d3e4ff" text-anchor="middle">feedback</text>
+<rect x="904.0" y="772" width="86.5" height="26" rx="13" fill="#6aa9ff" fill-opacity=".13" stroke="#6aa9ff" stroke-opacity=".38"/>
+<text x="947.2" y="790.2" font-size="15" fill="#d3e4ff" text-anchor="middle">resources</text>
+<rect x="998.5" y="772" width="99.0" height="26" rx="13" fill="#6aa9ff" fill-opacity=".13" stroke="#6aa9ff" stroke-opacity=".38"/>
+<text x="1048" y="790.2" font-size="15" fill="#d3e4ff" text-anchor="middle">AI assistant</text>
+<rect x="1105.4" y="772" width="59.4" height="26" rx="13" fill="#6aa9ff" fill-opacity=".13" stroke="#6aa9ff" stroke-opacity=".38"/>
+<text x="1135.2" y="790.2" font-size="15" fill="#d3e4ff" text-anchor="middle">alerts</text>
+<rect x="1220" y="694" width="316" height="116" rx="12" fill="#041230" fill-opacity=".5" stroke="#6aa9ff" stroke-opacity=".25"/>
+<circle cx="1241" cy="717" r="4" fill="#6aa9ff"/>
+<text x="1254" y="723" font-size="17" fill="#ffffff" font-weight="700">dashboard</text>
+<text x="1520" y="723" font-size="15" fill="#8ea2c6" text-anchor="end">analytics</text>
+<rect x="1236.0" y="738" width="90.6" height="26" rx="13" fill="#6aa9ff" fill-opacity=".13" stroke="#6aa9ff" stroke-opacity=".38"/>
+<text x="1281.3" y="756.2" font-size="15" fill="#d3e4ff" text-anchor="middle">institution</text>
+<rect x="1334.6" y="738" width="54.2" height="26" rx="13" fill="#6aa9ff" fill-opacity=".13" stroke="#6aa9ff" stroke-opacity=".38"/>
+<text x="1361.8" y="756.2" font-size="15" fill="#d3e4ff" text-anchor="middle">class</text>
+<rect x="1236.0" y="772" width="123.9" height="26" rx="13" fill="#6aa9ff" fill-opacity=".13" stroke="#6aa9ff" stroke-opacity=".38"/>
+<text x="1298" y="790.2" font-size="15" fill="#d3e4ff" text-anchor="middle">student &amp; staff</text>
+<path d="M420 842V876" stroke="#4fd6a0" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<path d="M420 831l-6.5 11h13z" fill="#4fd6a0"/>
+<path d="M420 885l-6.5 -11h13z" fill="#4fd6a0"/>
+<path d="M940 830V876" stroke="#b79bff" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<circle cx="940" cy="830" r="4.5" fill="#06183a" stroke="#b79bff" stroke-width="2"/>
+<path d="M940 885l-6.5 -11h13z" fill="#b79bff"/>
+<path d="M1400 830V876" stroke="#a9b8d0" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<circle cx="1400" cy="830" r="4.5" fill="#06183a" stroke="#a9b8d0" stroke-width="2"/>
+<path d="M1400 885l-6.5 -11h13z" fill="#a9b8d0"/>
+<rect x="200" y="886" width="440" height="180" rx="16" fill="url(#card)" stroke="#4fd6a0" stroke-opacity="0.35" stroke-width="1" filter="url(#sh)"/>
+<rect x="220" y="902" width="40" height="40" rx="12" fill="#4fd6a0" fill-opacity=".15" stroke="#4fd6a0" stroke-opacity=".45"/>
+<g transform="translate(228 910) scale(1)" fill="none" stroke="#4fd6a0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g>
+<text x="272" y="929" font-size="21" fill="#ffffff" font-weight="700">Computer vision</text>
+<rect x="220" y="960" width="102.1" height="26" rx="13" fill="#4fd6a0" fill-opacity=".13" stroke="#4fd6a0" stroke-opacity=".38"/>
+<text x="271" y="978.2" font-size="15" fill="#c9f6e3" font-weight="600" text-anchor="middle">InsightFace</text>
+<text x="332.1" y="978.2" font-size="15" fill="#b8c4d9">face recognition → attendance</text>
+<rect x="220" y="993" width="61.5" height="26" rx="13" fill="#4fd6a0" fill-opacity=".13" stroke="#4fd6a0" stroke-opacity=".38"/>
+<text x="250.8" y="1011.2" font-size="15" fill="#c9f6e3" font-weight="600" text-anchor="middle">YOLO</text>
+<text x="291.5" y="1011.2" font-size="15" fill="#b8c4d9">classroom engagement analytics</text>
+<g transform="translate(224 1029) scale(0.75)" fill="none" stroke="#4fd6a0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.3 2"/></g>
+<text x="250" y="1043.5" font-size="15" fill="#b8c4d9">scheduled camera captures</text>
+<rect x="660" y="886" width="560" height="180" rx="16" fill="url(#card)" stroke="#b79bff" stroke-opacity="0.35" stroke-width="1" filter="url(#sh)"/>
+<rect x="680" y="902" width="40" height="40" rx="12" fill="#b79bff" fill-opacity=".15" stroke="#b79bff" stroke-opacity=".45"/>
+<g transform="translate(688 910) scale(1)" fill="none" stroke="#b79bff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18.5a4.2 4.2 0 0 1-.6-8.36A5.6 5.6 0 0 1 17.3 9.2 4.7 4.7 0 0 1 17 18.5z"/></g>
+<text x="732" y="929" font-size="21" fill="#ffffff" font-weight="700">External services</text>
+<rect x="680" y="962" width="3" height="36" rx="1.5" fill="#b79bff" fill-opacity=".7"/>
+<text x="694" y="975" font-size="16" fill="#ffffff" font-weight="600">Google Gemini</text>
+<text x="694" y="996" font-size="15" fill="#b8c4d9">study assistant · feedback summaries</text>
+<rect x="990" y="962" width="3" height="36" rx="1.5" fill="#b79bff" fill-opacity=".7"/>
+<text x="1004" y="975" font-size="16" fill="#ffffff" font-weight="600">YouTube Data API</text>
+<text x="1004" y="996" font-size="15" fill="#b8c4d9">videos</text>
+<rect x="680" y="1012" width="3" height="36" rx="1.5" fill="#b79bff" fill-opacity=".7"/>
+<text x="694" y="1025" font-size="16" fill="#ffffff" font-weight="600">Firebase Cloud Messaging</text>
+<text x="694" y="1046" font-size="15" fill="#b8c4d9">push alerts → phones</text>
+<rect x="990" y="1012" width="3" height="36" rx="1.5" fill="#b79bff" fill-opacity=".7"/>
+<text x="1004" y="1025" font-size="16" fill="#ffffff" font-weight="600">Google Translate</text>
+<text x="1004" y="1046" font-size="15" fill="#b8c4d9">16 languages</text>
+<rect x="1240" y="886" width="320" height="180" rx="16" fill="url(#card)" stroke="#a9b8d0" stroke-opacity="0.35" stroke-width="1" filter="url(#sh)"/>
+<rect x="1260" y="902" width="40" height="40" rx="12" fill="#a9b8d0" fill-opacity=".15" stroke="#a9b8d0" stroke-opacity=".45"/>
+<g transform="translate(1268 910) scale(1)" fill="none" stroke="#a9b8d0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v12c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3V6M4.5 12c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3"/></g>
+<text x="1312" y="929" font-size="21" fill="#ffffff" font-weight="700">Data</text>
+<rect x="1260" y="962" width="3" height="36" rx="1.5" fill="#a9b8d0" fill-opacity=".7"/>
+<text x="1274" y="975" font-size="16" fill="#ffffff" font-weight="600">SQLite</text>
+<text x="1274" y="996" font-size="15" fill="#b8c4d9">or any Django database</text>
+<rect x="1260" y="1014" width="3" height="24" rx="1.5" fill="#a9b8d0" fill-opacity=".7"/>
+<text x="1274" y="1031.5" font-size="16" fill="#ffffff" font-weight="600">Media storage</text>
+<path d="M40 1076H1560" stroke="#fff" stroke-opacity=".08"/>
+<text x="40" y="1102" font-size="15" fill="#93a6c8">ClassTrack architecture · SIH 2024 winner + MCP layer</text>
+<text x="1526.72" y="1102" font-size="15" fill="#93a6c8">Data</text>
+<circle cx="1512.7" cy="1097" r="5" fill="#a9b8d0"/>
+<text x="1370.4" y="1102" font-size="15" fill="#93a6c8">External services</text>
+<circle cx="1356.4" cy="1097" r="5" fill="#b79bff"/>
+<text x="1213.04" y="1102" font-size="15" fill="#93a6c8">Devices &amp; vision</text>
+<circle cx="1199.0" cy="1097" r="5" fill="#4fd6a0"/>
+<text x="1100.4" y="1102" font-size="15" fill="#93a6c8">MCP layer</text>
+<circle cx="1086.4" cy="1097" r="5" fill="#f7c948"/>
+<text x="980.48" y="1102" font-size="15" fill="#93a6c8">Web &amp; API</text>
+<circle cx="966.5" cy="1097" r="5" fill="#6aa9ff"/>
 </svg>
