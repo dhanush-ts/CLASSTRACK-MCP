@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="ClassTrack: AI-native campus management. Smart India Hackathon 2024 winner, now with an MCP layer">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#002a63"/>
+      <stop offset="1" stop-color="#004aad"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f7c948"/>
+      <stop offset="1" stop-color="#f0a202"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="300" rx="18" fill="url(#bg)"/>
+  <g opacity="0.08" stroke="#ffffff" stroke-width="1" fill="none">
+    <circle cx="1040" cy="150" r="60"/><circle cx="1040" cy="150" r="110"/><circle cx="1040" cy="150" r="160"/>
+  </g>
+  <!-- trophy -->
+  <g transform="translate(985,95)">
+    <path d="M20 0h70v35a35 35 0 0 1-70 0z" fill="url(#gold)"/>
+    <path d="M20 8H5a18 18 0 0 0 18 26M90 8h15a18 18 0 0 1-18 26" fill="none" stroke="#f7c948" stroke-width="6"/>
+    <rect x="47" y="70" width="16" height="22" fill="#f0a202"/>
+    <rect x="30" y="92" width="50" height="12" rx="3" fill="#f7c948"/>
+  </g>
+  <text x="60" y="110" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="64" font-weight="700" fill="#ffffff">ClassTrack</text>
+  <text x="62" y="155" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" fill="#cfe0ff">AI-native campus management: attendance, academics, safety</text>
+  <rect x="60" y="190" width="400" height="44" rx="22" fill="url(#gold)"/>
+  <text x="260" y="219" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#002a63">🏆 Smart India Hackathon 2024 Winner</text>
+  <rect x="475" y="190" width="400" height="44" rx="22" fill="none" stroke="#cfe0ff" stroke-width="2"/>
+  <text x="675" y="219" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="19" fill="#ffffff">+ MCP layer: usable from any AI assistant</text>
+</svg>

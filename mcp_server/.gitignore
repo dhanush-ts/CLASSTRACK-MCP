@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+*.sqlite3*
+*.key
+.pytest_cache/
+
+# local (Claude Desktop) mode login store
+classtrack_desktop.sqlite3
+classtrack_desktop.key

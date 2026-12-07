@@ -1,0 +1,11 @@
+# local backups, never published
+backend_backup_*/
+frontend_git_backup/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# each project also has its own .gitignore (secrets, databases, venvs, node_modules)

@@ -1,0 +1,15 @@
+# secrets
+.env
+fcm_config.json
+
+# data
+db.sqlite3
+media/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+devtools/.ai_down
+devtools/test_accounts.env

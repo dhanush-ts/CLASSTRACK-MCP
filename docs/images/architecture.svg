@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-label="ClassTrack system architecture">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#5b6b82"/>
+    </marker>
+    <style>
+      .t{font-family:Segoe UI,Helvetica,Arial,sans-serif;fill:#1d2939}
+      .h{font-size:20px;font-weight:700}
+      .s{font-size:14px;fill:#475467}
+      .w{fill:#ffffff}
+      .line{stroke:#5b6b82;stroke-width:2;fill:none;marker-end:url(#arrow)}
+      .dash{stroke-dasharray:6 5}
+    </style>
+  </defs>
+  <rect width="1200" height="760" fill="#f8fafc"/>
+
+  <!-- clients row -->
+  <text x="40" y="40" class="t h">Clients</text>
+  <g>
+    <rect x="40" y="60" width="250" height="90" rx="12" fill="#e8f0fe" stroke="#004aad" stroke-width="2"/>
+    <text x="165" y="98" text-anchor="middle" class="t h">Web app</text>
+    <text x="165" y="124" text-anchor="middle" class="t s">React 18 · Vite · Tailwind · Radix</text>
+
+    <rect x="320" y="60" width="250" height="90" rx="12" fill="#fff4e5" stroke="#f0a202" stroke-width="2"/>
+    <text x="445" y="98" text-anchor="middle" class="t h">AI assistants</text>
+    <text x="445" y="124" text-anchor="middle" class="t s">Claude · ChatGPT · Cursor · any MCP client</text>
+
+    <rect x="600" y="60" width="250" height="90" rx="12" fill="#eef8f0" stroke="#2e7d32" stroke-width="2"/>
+    <text x="725" y="98" text-anchor="middle" class="t h">Campus devices</text>
+    <text x="725" y="124" text-anchor="middle" class="t s">Class cameras · panic buttons</text>
+
+    <rect x="880" y="60" width="280" height="90" rx="12" fill="#f3e8fd" stroke="#7b1fa2" stroke-width="2"/>
+    <text x="1020" y="98" text-anchor="middle" class="t h">Mobile push</text>
+    <text x="1020" y="124" text-anchor="middle" class="t s">Firebase Cloud Messaging</text>
+  </g>
+
+  <!-- MCP layer -->
+  <rect x="320" y="200" width="530" height="190" rx="14" fill="#fff" stroke="#f0a202" stroke-width="2.5"/>
+  <rect x="320" y="200" width="530" height="40" rx="14" fill="#f0a202"/>
+  <rect x="320" y="226" width="530" height="14" fill="#f0a202"/>
+  <text x="585" y="227" text-anchor="middle" class="t h w" style="fill:#fff">MCP layer · FastMCP (added after SIH)</text>
+  <text x="340" y="268" class="t s">• Streamable HTTP + OAuth 2.1 (PKCE, DCR, refresh rotation)</text>
+  <text x="340" y="292" class="t s">• Local stdio mode: "log me in" from the chat, browser sign-in</text>
+  <text x="340" y="316" class="t s">• 46 role-filtered tools · 3 prompts · audit-log middleware</text>
+  <text x="340" y="340" class="t s">• Encrypted token store (SQLite + Fernet), never sees passwords</text>
+  <text x="340" y="364" class="t s">• Calls the API as the signed-in user: same permissions</text>
+
+  <!-- backend -->
+  <rect x="40" y="440" width="810" height="200" rx="14" fill="#fff" stroke="#004aad" stroke-width="2.5"/>
+  <rect x="40" y="440" width="810" height="40" rx="14" fill="#004aad"/>
+  <rect x="40" y="466" width="810" height="14" fill="#004aad"/>
+  <text x="445" y="467" text-anchor="middle" class="t h" style="fill:#fff">Django REST API</text>
+  <g>
+    <rect x="60" y="495" width="180" height="125" rx="10" fill="#e8f0fe"/>
+    <text x="150" y="522" text-anchor="middle" class="t" style="font-weight:700">user_manager</text>
+    <text x="150" y="547" text-anchor="middle" class="t s">JWT auth · roles</text>
+    <text x="150" y="569" text-anchor="middle" class="t s">object-level checks</text>
+    <text x="150" y="591" text-anchor="middle" class="t s">login throttling</text>
+
+    <rect x="255" y="495" width="180" height="125" rx="10" fill="#e8f0fe"/>
+    <text x="345" y="522" text-anchor="middle" class="t" style="font-weight:700">student_manager</text>
+    <text x="345" y="547" text-anchor="middle" class="t s">attendance · marks</text>
+    <text x="345" y="569" text-anchor="middle" class="t s">materials · homework</text>
+    <text x="345" y="591" text-anchor="middle" class="t s">doubts</text>
+
+    <rect x="450" y="495" width="180" height="125" rx="10" fill="#e8f0fe"/>
+    <text x="540" y="522" text-anchor="middle" class="t" style="font-weight:700">features</text>
+    <text x="540" y="547" text-anchor="middle" class="t s">timetable · events</text>
+    <text x="540" y="569" text-anchor="middle" class="t s">feedback · resources</text>
+    <text x="540" y="591" text-anchor="middle" class="t s">AI assistant · alerts</text>
+
+    <rect x="645" y="495" width="185" height="125" rx="10" fill="#e8f0fe"/>
+    <text x="737" y="522" text-anchor="middle" class="t" style="font-weight:700">dashboard</text>
+    <text x="737" y="547" text-anchor="middle" class="t s">institution stats</text>
+    <text x="737" y="569" text-anchor="middle" class="t s">class / student /</text>
+    <text x="737" y="591" text-anchor="middle" class="t s">staff reports</text>
+  </g>
+
+  <!-- side: AI / ML -->
+  <rect x="880" y="200" width="280" height="190" rx="14" fill="#fff" stroke="#2e7d32" stroke-width="2.5"/>
+  <text x="1020" y="235" text-anchor="middle" class="t h">Computer vision</text>
+  <text x="900" y="268" class="t s">• InsightFace (buffalo_l) face</text>
+  <text x="915" y="290" class="t s">recognition → attendance</text>
+  <text x="900" y="316" class="t s">• YOLO model → classroom</text>
+  <text x="915" y="338" class="t s">interaction analytics</text>
+  <text x="900" y="364" class="t s">• Scheduled camera captures</text>
+
+  <rect x="880" y="440" width="280" height="200" rx="14" fill="#fff" stroke="#7b1fa2" stroke-width="2.5"/>
+  <text x="1020" y="475" text-anchor="middle" class="t h">External services</text>
+  <text x="900" y="508" class="t s">• Google Gemini: study assistant,</text>
+  <text x="915" y="530" class="t s">feedback summaries</text>
+  <text x="900" y="556" class="t s">• YouTube Data API: videos</text>
+  <text x="900" y="582" class="t s">• Firebase: push alerts</text>
+  <text x="900" y="608" class="t s">• Google Translate: 16 languages</text>
+
+  <!-- data -->
+  <rect x="300" y="680" width="290" height="56" rx="12" fill="#1d2939"/>
+  <text x="445" y="715" text-anchor="middle" class="t" style="fill:#fff;font-weight:700">SQLite / any Django DB · media</text>
+
+  <!-- arrows -->
+  <path d="M165 150 V430" class="line"/>
+  <text x="175" y="300" class="t s">HTTPS + JWT</text>
+  <path d="M445 150 V190" class="line"/>
+  <text x="455" y="178" class="t s">MCP (HTTP+OAuth / stdio)</text>
+  <path d="M585 390 V430" class="line"/>
+  <text x="595" y="416" class="t s">REST as the signed-in user</text>
+  <path d="M760 150 C760 172 864 172 864 260 L864 405 C864 422 842 424 836 436" class="line dash"/>
+  <text x="872" y="184" class="t s">X-Device-Key</text>
+  <path d="M850 560 H870" class="line"/>
+  <path d="M850 470 C866 470 866 300 878 300" class="line"/>
+  <path d="M445 640 V670" class="line"/>
+  <path d="M1162 540 C1192 540 1192 105 1164 105" class="line dash" style="stroke:#7b1fa2"/>
+  <text x="1150" y="415" class="t s" transform="rotate(-90 1150 415)">push alerts</text>
+</svg>
