@@ -34,8 +34,6 @@ the same way GPT connectors do.
 - [✨ What it does](#-what-it-does)
 - [🏗️ Architecture](#️-architecture)
 - [🤖 After SIH: the MCP layer](#-after-sih-the-mcp-layer)
-- [🔐 Security](#-security)
-- [🧪 Testing](#-testing)
 - [🚀 Run it locally](#-run-it-locally)
 - [📁 Repository layout](#-repository-layout)
 - [📸 Gallery](#-gallery)
@@ -177,35 +175,6 @@ sequenceDiagram
 > **Admin:** "Give me an institution overview" · "Which class has the lowest attendance?"
 
 Full guide: [`mcp_server/README.md`](mcp_server/README.md), covering the OAuth internals, local mode and file uploads.
-
-## 🔐 Security
-
-Every endpoint is protected for real-world use, and each protection has a regression test. The details
-are in [`backend/SECURITY.md`](backend/SECURITY.md).
-
-| Area | How it's protected |
-|---|---|
-| Object-level authorization | Users only reach the subjects and classes they belong to or teach |
-| Roles | Per-endpoint permission classes for students, staff, admins and devices |
-| Sessions | JWT with expiry, a pinned HS256 algorithm and UTC timestamps |
-| Campus devices | `X-Device-Key` with a constant-time comparison |
-| Brute force | Login throttled per IP + account (fair behind campus NAT) |
-| Secrets | Kept in `.env`, never in the code (`.env.example` provided) |
-| Resilience | Optional AI features fail gracefully and never block core data |
-
-## 🧪 Testing
-
-**56 end-to-end tests**, run against the real servers, not mocks:
-
-| Suite | Tests | Covers |
-|---|---|---|
-| `mcp_server/tests/test_e2e.py` | 11 | OAuth discovery, PKCE, refresh rotation, revocation, restart persistence, student/staff/admin flows |
-| `mcp_server/tests/test_local_mode.py` | 4 | Chat-triggered login over stdio, role filtering, sign-out |
-| `mcp_server/tests/test_files.py` | 3 | Homework upload, material download, Excel marks round trip, upload guards |
-| `backend/security_tests/` | 38 | Every protection above, plus AI-outage resilience |
-
-The tests run against a **throwaway copy of the database**, with Firebase, Gemini and the ML models
-replaced by harmless stubs. Real data is never touched, and no real push notification is ever sent.
 
 ## 🚀 Run it locally
 

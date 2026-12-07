@@ -9,3 +9,5 @@ __pycache__/
 # local (Claude Desktop) mode login store
 classtrack_desktop.sqlite3
 classtrack_desktop.key
+classtrack_demo.sqlite3
+classtrack_demo.key
