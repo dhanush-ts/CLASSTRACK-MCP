@@ -273,7 +273,7 @@ cd backend && uv run --no-project --with pytest --with requests --with pyjwt pyt
 
 ## 📸 Gallery
 
-> All screenshots use an **anonymised demo copy** of the database (fake names, roll numbers and staff IDs;
+> Every clip is recorded live from the running app (`docs/tools/record_loops.py`) on an **anonymised demo copy** of the database (fake names, roll numbers and staff IDs;
 > see `backend/devtools/demo_data.py`). No real student data is shown.
 
 ### 🧑‍🎓 Students

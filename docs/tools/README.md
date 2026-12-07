@@ -15,3 +15,14 @@ uv run --no-project --with playwright --with httpx python docs/tools/capture_mcp
 # 4. browser frames + hero collage → WebP
 uv run --no-project --with pillow python docs/tools/frame.py raw docs/images/screens
 ```
+
+## Looping gallery clips
+
+The gallery images are animated WebPs that loop: each one pauses, sweeps the mouse over charts and
+rows (so tooltips appear), then scrolls down and back up. Record them all, or just some:
+
+```bash
+# demo backend with face recognition off saves ~600 MB of RAM
+cd backend && DEMO_DATA=1 VISION_ENABLED=False .venv/Scripts/python devtools/run_test_backend.py 8766
+uv run --no-project --with playwright --with httpx --with pillow python docs/tools/record_loops.py docs/images/screens [10-staff-analytics ...]
+```

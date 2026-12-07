@@ -53,7 +53,7 @@ if os.environ.get("DEMO_DATA") == "1":
 os.environ.setdefault("LOGIN_RATE_LIMIT", "60/minute")
 # The vision libraries are stubbed below, so the camera/interaction endpoints can be
 # tested cheaply even when the real .env pauses them (VISION_ENABLED=False).
-os.environ["VISION_ENABLED"] = "True"
+os.environ.setdefault("VISION_ENABLED", "True")  # pass VISION_ENABLED=False to save ~600 MB
 
 
 def stub(name, **attrs):
