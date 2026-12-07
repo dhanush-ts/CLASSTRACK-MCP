@@ -57,8 +57,11 @@ class CronJob():
 
     @staticmethod
     def startScheduler():
+        from django.conf import settings
         scheduler = BackgroundScheduler()
-        unique_times = Timetable.objects.values_list('time', flat=True).distinct()
+        # camera captures only make sense while face recognition is running
+        unique_times = (Timetable.objects.values_list('time', flat=True).distinct()
+                        if settings.VISION_ENABLED else [])
         for time in unique_times:
             def job_function(t):
                 threading.Thread(target=CronJob.triggerCamera, args=[t]).start()

@@ -178,6 +178,9 @@ class InteractionAPIView(generics.ListCreateAPIView):
         return Interaction.objects.filter(subject=subject_id).order_by('-date')
 
     def create(self, request, *args, **kwargs):
+        if not settings.VISION_ENABLED:
+            return Response({'detail': 'Classroom analytics are paused on this server (VISION_ENABLED=False).'},
+                            status=status.HTTP_503_SERVICE_UNAVAILABLE)
         try:
             time = request.data.get('start_time')
             subject = Subject.objects.get(id=request.data.get('subject'))

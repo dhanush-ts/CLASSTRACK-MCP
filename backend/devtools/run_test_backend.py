@@ -40,6 +40,9 @@ shutil.copy(BACKEND / "db.sqlite3", DB_COPY)
 # The automated suites log in many times a minute; keep brute-force protection on
 # but loose enough for them (unless the caller chose a value).
 os.environ.setdefault("LOGIN_RATE_LIMIT", "60/minute")
+# The vision libraries are stubbed below, so the camera/interaction endpoints can be
+# tested cheaply even when the real .env pauses them (VISION_ENABLED=False).
+os.environ["VISION_ENABLED"] = "True"
 
 
 def stub(name, **attrs):

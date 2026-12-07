@@ -314,3 +314,18 @@ study assistant stay unavailable until it's fixed:
 3. In Google Cloud Console → APIs & Services, make sure "Generative Language API" is enabled for that project.
 4. Put the key in `backend/.env` as `GEMINI_API_KEY=...`; the dev server picks up the change after a restart.
 Note that `gemini-1.5-flash` may also need updating to a current model name.
+
+
+## Pausing computer vision (`VISION_ENABLED`)
+
+`VISION_ENABLED=False` in `.env` (default `True`) starts the backend without InsightFace, YOLO,
+PyTorch or OpenCV: about 112 MB of memory instead of about 710 MB, and a 2.5 s startup instead of 7.5 s.
+- `utils/attendance_ml.py` and `utils/interaction_ml.py` import and load the models only when it's enabled.
+- The camera scheduler (`utils/cron_job.py`) adds no capture jobs; the nightly interaction job still runs.
+- `POST attendance/video|camera/` and `POST features/interaction/` answer **503** "paused".
+- The `post_save` hook that encodes a student's profile photo is skipped.
+
+**A bug this fixed:** `attendance_ml.py` loaded the face model and then set `app = None`, so every
+face-recognition call crashed. That included saving a student's profile photo, which went through the
+hook. The line is gone: with vision enabled the model is kept, and with it disabled the hook is skipped.
+`devtools/run_test_backend.py` forces `VISION_ENABLED=True`, because the libraries are stubbed there.

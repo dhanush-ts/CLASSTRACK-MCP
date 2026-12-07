@@ -217,6 +217,10 @@ cp .env.example .env
 uv run classtrack-mcp
 ```
 
+> **Low on RAM?** Set `VISION_ENABLED=False` in `backend/.env`. The backend then starts without
+> loading face recognition, YOLO or PyTorch (about 110 MB instead of about 710 MB). Camera and video
+> uploads answer *503 paused*, and everything else works normally.
+
 **Claude Desktop (local mode).** Add this to `claude_desktop_config.json`, restart Claude Desktop, then say *"log me in to ClassTrack"*:
 
 ```json

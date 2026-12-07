@@ -35,6 +35,11 @@ JWT_EXPIRY_HOURS = config('JWT_EXPIRY_HOURS', default=168, cast=int)
 # attendance service and the panic buttons. Sent as the `X-Device-Key` header.
 DEVICE_API_KEY = config('DEVICE_API_KEY', default='')
 
+# Computer vision (InsightFace face recognition, YOLO interaction analytics and the
+# camera scheduler). Off = the backend starts without loading the models (saves
+# memory); camera/video endpoints answer 503 and everything else works normally.
+VISION_ENABLED = config('VISION_ENABLED', default=True, cast=bool)
+
 # Third-party API keys (used to be hard-coded in features/views.py).
 GEMINI_API_KEY = config('GEMINI_API_KEY', default='')
 YOUTUBE_API_KEY = config('YOUTUBE_API_KEY', default='')

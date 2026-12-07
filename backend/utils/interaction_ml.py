@@ -1,13 +1,20 @@
 import os
-import cv2
 from collections import Counter
-from ultralytics import YOLO
 import shutil
 from features.models import Interaction
 from datetime import datetime
 
 
-model = YOLO('utils/best.pt')
+from django.conf import settings
+
+# YOLO (and PyTorch) load only when computer vision is enabled (VISION_ENABLED in .env).
+if settings.VISION_ENABLED:
+    import cv2
+    from ultralytics import YOLO
+
+    model = YOLO('utils/best.pt')
+else:
+    model = None
 
 class InteractionML():
 

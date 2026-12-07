@@ -1,4 +1,3 @@
-import cv2
 import os
 import numpy as np
 from datetime import datetime
@@ -7,11 +6,17 @@ from features.models import *
 from user_manager.models import *
 from student_manager.models import *
 import shutil
-from insightface.app import FaceAnalysis
+from django.conf import settings
 
-app = FaceAnalysis(name="buffalo_l")
-app.prepare(ctx_id=0, det_size=(640, 640))
-app = None
+# The models load only when computer vision is enabled (VISION_ENABLED in .env).
+if settings.VISION_ENABLED:
+    import cv2
+    from insightface.app import FaceAnalysis
+
+    app = FaceAnalysis(name="buffalo_l")
+    app.prepare(ctx_id=0, det_size=(640, 640))
+else:
+    app = None
 
 KNOWN_ENCODINGS_PATH = 'utils/known_encondings.npy'
 STUDENT_IDS_PATH = 'utils/student_ids.npy'
@@ -26,7 +31,7 @@ except FileNotFoundError:
 
 @receiver(post_save, sender=Student)
 def add_to_known_encodings(sender, instance, created, **kwargs):
-    if instance.profile_photo:
+    if settings.VISION_ENABLED and app is not None and instance.profile_photo:
         AttendanceML.process_profile_photo(instance)
 
 

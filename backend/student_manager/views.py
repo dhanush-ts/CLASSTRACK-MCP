@@ -54,6 +54,9 @@ class AttendanceAPIView(APIView):
             return Response({'detail': 'Invalid Details'}, status=status.HTTP_400_BAD_REQUEST)
 
     def post(self, request, *args, **kwargs):
+        if self.kwargs.get('action') in ('video', 'camera') and not settings.VISION_ENABLED:
+            return Response({'detail': 'Face recognition is paused on this server (VISION_ENABLED=False).'},
+                            status=status.HTTP_503_SERVICE_UNAVAILABLE)
         try:
             if self.kwargs.get('action') == 'video':
                 date =  datetime.strptime(request.data.get('date'), '%Y-%m-%d').date()
